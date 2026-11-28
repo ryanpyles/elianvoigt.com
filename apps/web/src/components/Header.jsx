@@ -61,6 +61,13 @@ export default function Header() {
             Field notes
           </Link>
 
+          <a
+            href="/safure/"
+            className="transition-opacity duration-150 ease-linear opacity-50 hover:opacity-70"
+          >
+            Safure
+          </a>
+
           <div className="relative group flex flex-col items-center">
             <Link 
               to="/about"
@@ -87,6 +94,7 @@ export default function Header() {
               <Link to="/publishing-catalogue" className="opacity-50">Catalogue</Link>
               <Link to="/catalogue/declensions-of-dark-water" className="opacity-50">Declensions of Dark Water</Link>
               <Link to="/archive/field-notes" className="opacity-50">Field notes</Link>
+              <a href="/safure/" className="opacity-50">Safure and Siratu</a>
               <Link to="/about" className="opacity-50">About</Link>
             </nav>
           </SheetContent>

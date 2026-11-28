@@ -29,6 +29,7 @@ export default function Footer() {
             <li><a href="#reading-order" className="hover:text-foreground transition-colors">Reading order</a></li>
             <li><Link to="/publishing-catalogue" className="hover:text-foreground transition-colors">Full catalogue</Link></li>
             <li><Link to="/archive/field-notes" className="hover:text-foreground transition-colors">Field notes</Link></li>
+            <li><a href="/safure/" className="hover:text-foreground transition-colors">Safure and Siratu</a></li>
           </ul>
         </div>
 

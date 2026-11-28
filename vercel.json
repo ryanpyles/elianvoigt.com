@@ -4,6 +4,9 @@
   "outputDirectory": "dist/apps/web",
   "installCommand": "npm install",
   "framework": "vite",
+  "redirects": [
+    { "source": "/safure", "destination": "/safure/", "permanent": true }
+  ],
   "rewrites": [
     { "source": "/((?!api/).*)", "destination": "/index.html" }
   ]
