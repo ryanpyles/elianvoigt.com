@@ -140,3 +140,62 @@ hr{border:0;border-top:1px solid var(--rule);margin:48px 0}
   main{padding-top:30px}
 }
 @media print{.site-head,.site-foot,.toc{display:none}}
+
+/* dictionary */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.small{font-size:15px}
+.howto{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:14px 18px;margin:8px 0 22px}
+.howto summary{font:600 15px var(--sans);cursor:pointer;color:var(--wax)}
+.howto .prose{margin-top:12px}
+.howto .prose p{font-size:16.5px}
+.dbar{position:sticky;top:57px;z-index:10;background:var(--paper);border-bottom:1px solid var(--rule);padding:12px 0 10px;margin:0 0 6px}
+.drow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:8px}
+.dbar input[type=search]{flex:1 1 260px;min-width:0;font:18px var(--serif);padding:9px 12px;border:1px solid var(--rule);border-radius:8px;background:var(--surface);color:var(--ink)}
+.dbar select{font:500 14px var(--sans);padding:8px 10px;border:1px solid var(--rule);border-radius:8px;background:var(--surface);color:var(--ink);max-width:100%}
+.letters{display:flex;flex-wrap:wrap;gap:4px}
+.letters button{font:500 14px var(--serif);min-width:30px;padding:3px 6px;border:1px solid var(--rule);border-radius:6px;background:var(--surface);color:var(--ink);cursor:pointer}
+.letters button[aria-pressed=true]{background:var(--wax);border-color:var(--wax);color:#fff}
+.dcount{font:14px var(--sans);color:var(--muted);margin:10px 0 4px}
+.dlist{display:grid;gap:0}
+.ent{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 28px;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:190px}
+.ent h3{margin:0 0 2px;font-size:22px}
+.ent .rt{font:600 14px var(--sans);letter-spacing:.08em;color:var(--wax);margin-right:10px;white-space:nowrap}
+.ent .org{font:13.5px var(--sans);color:var(--muted);margin:2px 0 10px}
+.ent .org b{font-weight:600;color:var(--ink)}
+.tag{display:inline-block;font:600 11.5px var(--sans);letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:999px;border:1px solid var(--rule);color:var(--muted);margin-right:6px;vertical-align:1px}
+.tag.n{border-color:var(--wax);color:var(--wax)}
+.pf{border-collapse:collapse;font:15.5px/1.4 var(--sans);width:100%;max-width:620px}
+.pf td{padding:5px 10px 5px 0;vertical-align:top;border-bottom:1px solid var(--rule)}
+.pf tr:last-child td{border-bottom:0}
+.pf .pn{color:var(--muted);font-size:13px;width:74px;white-space:nowrap}
+.pf .w{font:17px var(--serif);font-style:italic;white-space:nowrap;width:120px}
+.pf tr.r .w{color:var(--muted)}
+.pf tr.r .g{color:var(--muted);font-size:13.5px}
+.ext{font:14.5px var(--sans);color:var(--muted);margin:8px 0 0}
+.ext i{font-family:var(--serif);color:var(--ink)}
+.sxb{color:var(--ink);font-size:38px;line-height:1.3}
+.sxb.v{writing-mode:vertical-rl;text-orientation:upright;font-family:"Siratu Column"}
+.sxb.v.c{font-family:"Siratu Cursive Column"}
+.sxb.h{direction:rtl;unicode-bidi:bidi-override;font-family:"Siratu Formal";text-align:right;font-size:30px;line-height:1.6}
+.sxb.h.c{font-family:"Siratu Cursive"}
+.sxb .x{color:var(--muted);opacity:.55}
+.sxb.v span{margin-block-end:.1em}
+.wrow{display:grid;grid-template-columns:76px minmax(0,1fr);gap:4px 20px;align-items:start;padding:14px 0;border-bottom:1px solid var(--rule);scroll-margin-top:190px}
+.wrow .sxb{font-size:28px;justify-self:center}
+.wrow .sxb.v{min-height:0;max-height:none}
+.wrow .sxb.h{justify-self:end;font-size:24px}
+.wrow h3{margin:0;font:italic 20px var(--serif)}
+.wrow .g{margin:2px 0 0;font:16px var(--sans)}
+.wrow .meta{font:13px var(--sans);color:var(--muted);margin:4px 0 0}
+.dmore{height:40px}
+.dict mark{background:var(--wax-soft);color:inherit;border-radius:3px;padding:0 1px}
+@media (max-width:700px){
+  .dbar{top:57px}
+  .ent{grid-template-columns:minmax(0,1fr);gap:12px}
+  .dbar{position:static}
+  .ent .sxbw{order:-1;overflow-x:auto;display:flex;justify-content:flex-end}
+  .sxb{font-size:30px}
+  .pf .w{width:auto}
+  .dbar .seg button{padding:7px 10px}
+}
+@media print{.dbar,.dmore{display:none}}
