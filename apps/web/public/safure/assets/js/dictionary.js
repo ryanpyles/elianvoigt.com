@@ -44,8 +44,11 @@
       r.sx = sx.join(' '); r.en = fold(en.join(' | ')); r.letter = firstLetter(rootKey(r[0]));
     });
     data.words.forEach(function (w) {
-      w.sx = w[0].toLowerCase().replace(/-/g, ''); w.en = fold(w[1]); w.letter = firstLetter(w[0]);
+      w.sx = w[0].toLowerCase().replace(/-/g, '').replace(/ /g, ' '); w.en = fold(w[1] + ' | ' + w[5]); w.letter = firstLetter(w[0]);
     });
+    data.plain = data.words.filter(function (w) { return w[3] !== 'country'; });
+    data.countries = data.words.filter(function (w) { return w[3] === 'country'; })
+      .sort(function (a, b) { return a[1].localeCompare(b[1], 'en'); });
   }
 
   function matches(item) {
@@ -92,6 +95,11 @@
       '</div><div class="sxbw"><div class="' + sxClass() + '" aria-hidden="true">' + sx + '</div></div></article>';
   }
 
+  function countryHTML(w) {
+    return '<article class="wrow" id="c-' + encodeURIComponent(w[1]) + '"><div class="' + sxClass() + '" aria-hidden="true">' +
+      esc(w[0]) + '</div><div><h3>' + hl(w[0]) + '</h3><p class="g">' + hl(w[1]) + '</p><p class="meta">' + esc(w[5]) + '</p></div></article>';
+  }
+
   function wordHTML(w) {
     var org = w[4] ? '<span class="tag n">New</span>Shaped on ' + esc(w[5].replace(/^([^:]+): /, '$1 ')) : '<span class="tag">Established</span>';
     var kind = { primitive: 'primitive', 'function': 'function word', number: 'number', phrase: 'phrase', derived: 'prefixed form', name: 'name' }[w[3]] || w[3];
@@ -100,15 +108,21 @@
       ' · ' + esc(w[2]) + ' · ' + kind + '</p></div></article>';
   }
 
+  function poolFor(tab) {
+    if (tab === 'roots') return data.roots;
+    if (tab === 'countries') return data.countries;
+    return data.plain;
+  }
+
   function renderMore() {
     var src = hits.slice(shown, shown + BATCH);
-    var html = src.map(state.tab === 'roots' ? rootHTML : wordHTML).join('');
+    var html = src.map(state.tab === 'roots' ? rootHTML : state.tab === 'countries' ? countryHTML : wordHTML).join('');
     list.insertAdjacentHTML('beforeend', html);
     shown += src.length;
   }
 
   function run() {
-    var pool = state.tab === 'roots' ? data.roots : data.words;
+    var pool = poolFor(state.tab);
     hits = pool.filter(matches);
     if (state.q) {
       var q = norm(state.q), f = fold(state.q.trim());
@@ -134,7 +148,7 @@
         .map(function (a) { return a[2]; });
     }
     shown = 0; list.innerHTML = '';
-    var noun = state.tab === 'roots' ? (hits.length === 1 ? 'root' : 'roots') : (hits.length === 1 ? 'word' : 'words');
+    var noun = state.tab === 'roots' ? (hits.length === 1 ? 'root' : 'roots') : state.tab === 'countries' ? (hits.length === 1 ? 'country' : 'countries') : (hits.length === 1 ? 'word' : 'words');
     count.textContent = hits.length ? hits.length.toLocaleString('en') + ' ' + noun + (state.tab === 'roots' ? ', ' + (hits.length * 8).toLocaleString('en') + ' pattern words' : '') : 'No matches. Try the other section, or fewer letters.';
     renderMore();
     var p = new URLSearchParams();
@@ -150,7 +164,7 @@
 
   function fields() {
     var sel = $('fld'), cur = sel.value, set = {};
-    (state.tab === 'roots' ? data.roots : data.words).forEach(function (x) { set[x[2]] = (set[x[2]] || 0) + 1; });
+    poolFor(state.tab).forEach(function (x) { set[x[2]] = (set[x[2]] || 0) + 1; });
     sel.innerHTML = '<option value="">All fields</option>' + Object.keys(set).sort().map(function (k) {
       return '<option value="' + esc(k) + '">' + esc(k) + ' (' + set[k] + ')</option>';
     }).join('');
@@ -205,7 +219,7 @@
   function boot() {
     var p = new URLSearchParams(location.search);
     state.q = p.get('q') || '';
-    if (p.get('t') === 'words') { state.tab = 'words'; press('tab', 'words'); }
+    var t0 = p.get('t'); if (t0 === 'words' || t0 === 'countries') { state.tab = t0; press('tab', t0); }
     $('q').value = state.q;
     // A link to #r-sfr opens that root directly.
     var h = location.hash.match(/^#r-(.+)$/);
