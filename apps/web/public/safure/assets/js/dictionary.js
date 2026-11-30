@@ -102,7 +102,7 @@
 
   function wordHTML(w) {
     var org = w[4] ? '<span class="tag n">New</span>Shaped on ' + esc(w[5].replace(/^([^:]+): /, '$1 ')) : '<span class="tag">Established</span>';
-    var kind = { primitive: 'primitive', 'function': 'function word', number: 'number', phrase: 'phrase', derived: 'prefixed form', name: 'name' }[w[3]] || w[3];
+    var kind = { primitive: 'primitive', 'function': 'function word', number: 'number', phrase: 'phrase', derived: 'derived form', compound: 'compound', loan: 'loan word', name: 'name' }[w[3]] || w[3];
     return '<article class="wrow" id="w-' + encodeURIComponent(w[0]) + '"><div class="' + sxClass() + '" aria-hidden="true">' +
       esc(siratu(w[0])) + '</div><div><h3>' + hl(w[0]) + '</h3><p class="g">' + hl(w[1]) + '</p><p class="meta">' + org +
       ' · ' + esc(w[2]) + ' · ' + kind + '</p></div></article>';
