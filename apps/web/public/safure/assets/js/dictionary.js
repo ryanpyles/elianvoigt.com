@@ -44,7 +44,7 @@
       r.sx = sx.join(' '); r.en = fold(en.join(' | ')); r.letter = firstLetter(rootKey(r[0]));
     });
     data.words.forEach(function (w) {
-      w.sx = w[0].toLowerCase().replace(/-/g, '').replace(/ /g, ' '); w.en = fold(w[1] + ' | ' + w[5]); w.letter = firstLetter(w[0]);
+      w.sx = (/^[A-ZÈÒÞČĦŠŽ]/.test(w[0]) ? w[0] : w[0].toLowerCase()).replace(/-/g, '').replace(/ /g, ' '); w.en = fold(w[1] + ' | ' + w[5]); w.letter = firstLetter(w[0]);
     });
     data.plain = data.words.filter(function (w) { return w[3] !== 'country'; });
     data.countries = data.words.filter(function (w) { return w[3] === 'country'; })
