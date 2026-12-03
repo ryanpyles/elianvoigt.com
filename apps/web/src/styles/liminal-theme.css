@@ -239,3 +239,111 @@
     column-gap: 1.5rem;
   }
 }
+
+/* ---- ARC reader page (/books/liminal-18-17/arc) ---- */
+.lm-arc-meta {
+  margin: 1.25rem 0 0;
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.14em;
+  font-size: 0.9rem;
+  color: var(--lm-gray);
+}
+
+.lm-arc-notice {
+  max-width: 38rem;
+  margin: 4rem auto 0;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid hsl(var(--foreground) / 0.18);
+}
+.lm-arc-notice .lm-label {
+  margin: 0 0 0.6rem;
+}
+.lm-arc-notice p {
+  margin: 0;
+  font-family: var(--font-prose);
+  font-size: 1.1rem;
+  line-height: 1.55;
+}
+
+.lm-arc-channels {
+  list-style: none;
+  margin: 0 0 1.35rem;
+  padding: 0;
+  font-size: 1.2rem;
+}
+.lm-arc-channels li {
+  margin: 0 0 0.35rem;
+}
+
+.lm-arc-hint {
+  max-width: 32rem;
+  margin: 0 auto 2rem;
+  text-align: center;
+  font-family: var(--font-prose);
+  font-size: 1rem;
+  color: var(--lm-gray);
+}
+
+.lm-arc-contents,
+.lm-arc-list {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  max-width: 34rem;
+}
+.lm-arc-row a {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  padding: 0.45rem 0;
+  font-family: var(--font-prose);
+  font-size: 1.2rem;
+  color: hsl(var(--foreground));
+  text-decoration: none;
+}
+.lm-arc-row a:hover .lm-arc-name,
+.lm-arc-row a:focus-visible .lm-arc-name {
+  text-decoration: underline;
+  text-decoration-color: var(--lm-accent);
+  text-underline-offset: 0.25em;
+}
+.lm-arc-num {
+  flex: 0 0 3.2rem;
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  color: var(--lm-accent);
+}
+.lm-arc-fill {
+  flex: 1 1 0;
+  min-width: 1rem;
+  border-bottom: 1px dotted hsl(var(--foreground) / 0.3);
+  transform: translateY(-0.3em);
+}
+.lm-arc-page {
+  font-variant-numeric: tabular-nums;
+  color: var(--lm-gray);
+}
+.lm-arc-row--nested a {
+  padding-left: 3.2rem;
+  font-size: 1.05rem;
+  color: hsl(var(--foreground) / 0.8);
+}
+.lm-arc-link {
+  font-family: var(--font-prose);
+  color: hsl(var(--foreground) / 0.9);
+  text-decoration: underline;
+  text-decoration-color: hsl(var(--foreground) / 0.3);
+  text-underline-offset: 0.25em;
+}
+.lm-arc-link:hover,
+.lm-arc-link:focus-visible {
+  text-decoration-color: var(--lm-accent);
+}
+
+@media (max-width: 767px) {
+  .lm-arc-row a { font-size: 1.1rem; }
+  .lm-arc-row--nested a { padding-left: 2.2rem; }
+  .lm-arc-num { flex-basis: 2.2rem; }
+}
