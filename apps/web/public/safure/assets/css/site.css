@@ -1,8 +1,8 @@
 /* Safure / Siratu site. Plain CSS, no build step. */
-@font-face{font-family:"Siratu Formal";src:url("../fonts/SiratuFormal.woff2") format("woff2"),url("../fonts/SiratuFormal.ttf") format("truetype");font-display:swap}
-@font-face{font-family:"Siratu Cursive";src:url("../fonts/SiratuCursive.woff2") format("woff2"),url("../fonts/SiratuCursive.ttf") format("truetype");font-display:swap}
-@font-face{font-family:"Siratu Cursive Column";src:url("../fonts/SiratuCursiveColumn.woff2") format("woff2"),url("../fonts/SiratuCursiveColumn.ttf") format("truetype");font-display:swap}
-@font-face{font-family:"Siratu Column";src:url("../fonts/SiratuColumn.woff2") format("woff2"),url("../fonts/SiratuColumn.ttf") format("truetype");font-display:swap}
+@font-face{font-family:"Siratu Formal";src:url("../fonts/SiratuFormal.woff2?v=1.1") format("woff2"),url("../fonts/SiratuFormal.ttf?v=1.1") format("truetype");font-display:swap}
+@font-face{font-family:"Siratu Cursive";src:url("../fonts/SiratuCursive.woff2?v=1.1") format("woff2"),url("../fonts/SiratuCursive.ttf?v=1.1") format("truetype");font-display:swap}
+@font-face{font-family:"Siratu Cursive Column";src:url("../fonts/SiratuCursiveColumn.woff2?v=1.1") format("woff2"),url("../fonts/SiratuCursiveColumn.ttf?v=1.1") format("truetype");font-display:swap}
+@font-face{font-family:"Siratu Column";src:url("../fonts/SiratuColumn.woff2?v=1.1") format("woff2"),url("../fonts/SiratuColumn.ttf?v=1.1") format("truetype");font-display:swap}
 
 :root{
   --paper:#f5eedd;--surface:#fbf6ea;--ink:#1c1915;--muted:#6a6155;--rule:#d9ccb0;--wax:#8a2a1d;--wax-soft:#efe0d0;
