@@ -96,6 +96,9 @@ function extractHelmetData(content, filePath, routes) {
 	if (!helmetMatch) return null;
 
 	const helmetContent = helmetMatch[1];
+
+	// Pages that opt out of indexing (e.g. the unlisted ARC page) stay out of llms.txt too.
+	if (/content=["'][^"']*noindex/i.test(helmetContent)) return null;
 	const titleMatch = helmetContent.match(EXTRACTION_REGEX.title);
 	const descMatch = helmetContent.match(EXTRACTION_REGEX.description);
 
