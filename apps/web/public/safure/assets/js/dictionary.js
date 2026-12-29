@@ -56,10 +56,10 @@
     if (state.org !== '' && String(state.tab === 'roots' ? item[3] : item[4]) !== state.org) return false;
     if (state.letter && item.letter !== state.letter) return false;
     if (!state.q) return true;
-    var q = norm(state.q), f = fold(state.q.trim());
+    var q = norm(state.q), f = fold(state.q.trim()), raw = state.q.toLowerCase().trim();
     var toks = item.sx.split(' ');
     for (var i = 0; i < toks.length; i++) {
-      if (toks[i].indexOf(q) === 0 || fold(toks[i]).indexOf(f) === 0) return true;
+      if (toks[i].indexOf(q) === 0 || toks[i].indexOf(raw) === 0 || fold(toks[i]).indexOf(f) === 0) return true;
     }
     var re = new RegExp('(^|[^a-z])' + f.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
     return re.test(item.en);
