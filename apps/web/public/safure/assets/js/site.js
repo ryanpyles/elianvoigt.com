@@ -23,6 +23,15 @@
     wire('dir',function(v){dir=v});
     wire('reg',function(v){reg=v});
     inp.addEventListener('input',draw);
+    var used=false; inp.addEventListener('focus',function(){used=true});
+    Array.prototype.forEach.call(root.querySelectorAll('[data-k]'),function(b){
+      b.addEventListener('click',function(){
+        var a=inp.selectionStart,z=inp.selectionEnd;
+        if(!used){a=z=inp.value.length;used=true}
+        inp.setRangeText(b.getAttribute('data-k'),a,z,'end');
+        inp.focus(); draw();
+      });
+    });
     draw();
   }
   Array.prototype.forEach.call(document.querySelectorAll('[data-tester]'),init);
