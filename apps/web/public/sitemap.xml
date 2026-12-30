@@ -56,6 +56,11 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://www.elianvoigt.com/safure/letters.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://www.elianvoigt.com/safure/origin.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
