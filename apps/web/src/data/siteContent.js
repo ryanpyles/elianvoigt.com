@@ -12,7 +12,7 @@ export const links = {
   substack: 'https://elianvoigt.substack.com',
   contactEmail: 'author@elianvoigt.com',
   pressEmail: 'author@elianvoigt.com',
-  imprint: 'https://formatrix.press',
+  imprint: 'https://www.formaetrix.com',
   // Optional reader platforms — set to a URL to surface the link, or null to hide.
   goodreads: null,
   storygraph: null,
@@ -37,13 +37,15 @@ export const buyLinks = {
     hardcover: null,
   },
   'terms-of-unbeing': { paperback: 'https://www.amazon.com/s?k=9798189011627', kindle: null, hardcover: null },
-  'feast-of-the-broadcast-saints': { paperback: null, kindle: null, hardcover: null },
-  'the-quiet-metric': { paperback: null, kindle: null, hardcover: null },
+  // Amazon product pages as listed on ryanpyles.com. The format column is unknown,
+  // so each links the listing as a whole.
+  'feast-of-the-broadcast-saints': { paperback: null, kindle: null, hardcover: null, amazon: 'https://www.amazon.com/dp/B0H2CY1PX3' },
+  'the-quiet-metric': { paperback: null, kindle: null, hardcover: null, amazon: 'https://www.amazon.com/dp/B0H26WHKCJ' },
 };
 
 export const hasPurchaseLinks = (id) => {
   const l = buyLinks[id];
-  return !!(l && (l.paperback || l.kindle || l.hardcover));
+  return !!(l && (l.paperback || l.kindle || l.hardcover || l.amazon));
 };
 
 // Pen-and-ink illustrations in /public/covers/<id>-ink-cover.png, used as faint

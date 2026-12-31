@@ -27,6 +27,7 @@ export default function Footer() {
           <ul className="space-y-2 metadata-text">
             <li><a href="#latest" className="hover:text-foreground transition-colors">Latest release</a></li>
             <li><a href="#reading-order" className="hover:text-foreground transition-colors">Reading order</a></li>
+            <li><Link to="/start-here" className="hover:text-foreground transition-colors">Start here</Link></li>
             <li><Link to="/publishing-catalogue" className="hover:text-foreground transition-colors">Full catalogue</Link></li>
             <li><Link to="/archive/field-notes" className="hover:text-foreground transition-colors">Field notes</Link></li>
             <li><a href="/safure/" className="hover:text-foreground transition-colors">Safure and Siratu</a></li>
@@ -42,6 +43,7 @@ export default function Footer() {
               </a>
             </li>
             <li><a href="#subscribe" className="hover:text-foreground transition-colors">Reader list</a></li>
+            <li><Link to="/press" className="hover:text-foreground transition-colors">Press</Link></li>
             <li><a href={reviewHref} className="hover:text-foreground transition-colors">Request review copy</a></li>
             <li><a href={contactHref} className="hover:text-foreground transition-colors">Contact</a></li>
           </ul>
@@ -50,7 +52,7 @@ export default function Footer() {
 
       <div className="max-w-7xl mx-auto px-6 mt-16 mb-10 border-t border-border/20 pt-10 text-center">
         <p className="font-mono text-[0.6rem] uppercase tracking-[0.45em] text-muted-foreground/40">
-          In girum imus nocte et consumimur igne
+          In girum imus nocte et consumimur igni
         </p>
       </div>
 

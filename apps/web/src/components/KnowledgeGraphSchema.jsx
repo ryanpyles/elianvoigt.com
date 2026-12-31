@@ -40,7 +40,7 @@ export default function KnowledgeGraphSchema() {
           "@type": "Organization",
           "@id": "https://elianvoigt.com/#organization",
           "name": "FORMÆTRIX Imprint",
-          "url": "https://formatrix.press",
+          "url": "https://www.formaetrix.com",
           "founder": {
             "@type": "Person",
             "name": "Ryan J. Pyles"
