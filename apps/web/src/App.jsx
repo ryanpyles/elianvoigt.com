@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { Route, Routes, BrowserRouter as Router, useLocation } from 'react-router-dom';
 import { AnimatePresence } from 'framer-motion';
 import { Toaster } from '@/components/ui/sonner.jsx';
@@ -16,6 +16,8 @@ import PublishingCataloguePage from './pages/PublishingCataloguePage.jsx';
 import BookDetailPage from './pages/BookDetailPage.jsx';
 import TermsOfUnbeingPage from './pages/TermsOfUnbeingPage.jsx';
 import LiminalPage from './pages/LiminalPage.jsx';
+import PressPage from './pages/PressPage.jsx';
+import StartHerePage from './pages/StartHerePage.jsx';
 
 // Vikamal Archive System
 import VikamalArchivePage from './pages/VikamalArchivePage.jsx';
@@ -122,6 +124,8 @@ function AnimatedRoutes() {
         <Route path="/terms-of-unbeing" element={<TermsOfUnbeingPage />} />
         <Route path="/catalogue/:bookId" element={<BookDetailPage />} />
         <Route path="/about" element={<AboutPage />} />
+        <Route path="/press" element={<PressPage />} />
+        <Route path="/start-here" element={<StartHerePage />} />
         <Route path="/privacy" element={<PrivacyPolicyPage />} />
       </Routes>
     </AnimatePresence>
@@ -129,12 +133,28 @@ function AnimatedRoutes() {
 }
 
 function App() {
-  const [booting, setBooting] = useState(true);
+  // The signature plays on a first visit only; a click or key press skips it.
+  const [booting, setBooting] = useState(() => {
+    try { return !localStorage.getItem('ev-seen-signature'); } catch { return true; }
+  });
+  const finishBoot = useCallback(() => {
+    try { localStorage.setItem('ev-seen-signature', '1'); } catch { /* storage blocked */ }
+    setBooting(false);
+  }, []);
+  useEffect(() => {
+    if (!booting) return;
+    window.addEventListener('keydown', finishBoot);
+    window.addEventListener('pointerdown', finishBoot);
+    return () => {
+      window.removeEventListener('keydown', finishBoot);
+      window.removeEventListener('pointerdown', finishBoot);
+    };
+  }, [booting, finishBoot]);
 
   return (
     <Router>
       <ScrollToTop />
-      {booting && <SignatureLoader onComplete={() => setBooting(false)} />}
+      {booting && <SignatureLoader onComplete={finishBoot} />}
       <AnimatedRoutes />
       <Toaster />
     </Router>

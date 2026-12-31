@@ -8,6 +8,6 @@
     { "source": "/safure", "destination": "/safure/", "permanent": true }
   ],
   "rewrites": [
-    { "source": "/((?!api/).*)", "destination": "/index.html" }
+    { "source": "/((?!api/).*)", "destination": "/app.html" }
   ]
 }

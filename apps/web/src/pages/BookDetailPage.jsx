@@ -18,7 +18,7 @@ const FRAGMENT_LABELS = {
 
 function LeanRecord({ book }) {
   const l = buyLinks[book.id] || {};
-  const formats = [['Paperback', l.paperback], ['Kindle', l.kindle], ['Hardcover', l.hardcover]].filter(([, url]) => url);
+  const formats = [['Paperback', l.paperback], ['Kindle', l.kindle], ['Hardcover', l.hardcover], ['Amazon', l.amazon]].filter(([, url]) => url);
 
   return (
     <div className={`voigt-brand archive-page flex min-h-screen book-detail ${book.styleClass || ''}`}>

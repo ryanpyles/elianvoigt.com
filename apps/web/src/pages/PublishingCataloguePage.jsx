@@ -32,6 +32,7 @@ export default function PublishingCataloguePage() {
                 to={`/catalogue/${work.id}`} 
                 key={work.num} 
                 className="catalogue-entry-link block"
+                aria-label={`${work.title}: view book details`}
               >
                 <article 
                   className="catalogue-entry" 

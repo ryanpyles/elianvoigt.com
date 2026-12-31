@@ -95,7 +95,7 @@ function AboutPage() {
                     Elian Voigt is the name the fiction is published under. The imprint is FORMÆTRIX.
                   </p>
                   <a
-                    href="https://formatrix.press"
+                    href="https://www.formaetrix.com"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="metadata-text hover:opacity-100 transition-opacity border border-border/30 px-4 py-2 inline-block"

@@ -10,7 +10,7 @@ export default function Header() {
 
   return (
     <header className="voigt-brand fixed top-0 left-0 right-0 z-50 bg-background/85 backdrop-blur-md md:ml-[140px]">
-      <div className="absolute top-2 right-6 metadata-footnote pointer-events-none">
+      <div className="hidden md:block absolute top-2 right-6 metadata-footnote pointer-events-none">
         ARCHIVE STATUS: PARTIAL RELEASE
       </div>
 
@@ -32,8 +32,8 @@ export default function Header() {
             to="/publishing-catalogue"
             className={`transition-opacity duration-150 ease-linear ${
               location.pathname === '/publishing-catalogue'
-                ? 'opacity-90'
-                : 'opacity-50 hover:opacity-70'
+                ? 'opacity-100'
+                : 'opacity-75 hover:opacity-100'
             }`}
           >
             Catalogue
@@ -43,8 +43,8 @@ export default function Header() {
             to="/catalogue/declensions-of-dark-water"
             className={`transition-opacity duration-150 ease-linear ${
               location.pathname === '/catalogue/declensions-of-dark-water'
-                ? 'opacity-90'
-                : 'opacity-50 hover:opacity-70'
+                ? 'opacity-100'
+                : 'opacity-75 hover:opacity-100'
             }`}
           >
             Declensions of Dark Water
@@ -54,8 +54,8 @@ export default function Header() {
             to="/archive/field-notes"
             className={`transition-opacity duration-150 ease-linear ${
               location.pathname.startsWith('/archive/field-notes')
-                ? 'opacity-90'
-                : 'opacity-50 hover:opacity-70'
+                ? 'opacity-100'
+                : 'opacity-75 hover:opacity-100'
             }`}
           >
             Field notes
@@ -63,7 +63,7 @@ export default function Header() {
 
           <a
             href="/safure/"
-            className="transition-opacity duration-150 ease-linear opacity-50 hover:opacity-70"
+            className="transition-opacity duration-150 ease-linear opacity-75 hover:opacity-100"
           >
             Safure
           </a>
@@ -73,8 +73,8 @@ export default function Header() {
               to="/about"
               className={`transition-opacity duration-150 ease-linear ${
                 location.pathname === '/about'
-                  ? 'opacity-90'
-                  : 'opacity-50 hover:opacity-70'
+                  ? 'opacity-100'
+                  : 'opacity-75 hover:opacity-100'
               }`}
             >
               About
@@ -91,11 +91,11 @@ export default function Header() {
           </SheetTrigger>
           <SheetContent side="right" className="voigt-brand w-[300px] sm:w-[400px] bg-background border-l border-border/30">
             <nav className="flex flex-col gap-8 mt-16 metadata-text">
-              <Link to="/publishing-catalogue" className="opacity-50">Catalogue</Link>
-              <Link to="/catalogue/declensions-of-dark-water" className="opacity-50">Declensions of Dark Water</Link>
-              <Link to="/archive/field-notes" className="opacity-50">Field notes</Link>
-              <a href="/safure/" className="opacity-50">Safure and Siratu</a>
-              <Link to="/about" className="opacity-50">About</Link>
+              <Link to="/publishing-catalogue" className="opacity-80">Catalogue</Link>
+              <Link to="/catalogue/declensions-of-dark-water" className="opacity-80">Declensions of Dark Water</Link>
+              <Link to="/archive/field-notes" className="opacity-80">Field notes</Link>
+              <a href="/safure/" className="opacity-80">Safure and Siratu</a>
+              <Link to="/about" className="opacity-80">About</Link>
             </nav>
           </SheetContent>
         </Sheet>
