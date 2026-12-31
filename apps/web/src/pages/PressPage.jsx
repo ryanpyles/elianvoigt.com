@@ -43,6 +43,7 @@ export default function PressPage() {
 
         <section className="space-y-6">
           <h2 className="font-serif text-2xl">Books in print</h2>
+          <p><a className="underline underline-offset-4" href="https://www.amazon.com/author/elian-voigt" target="_blank" rel="noopener noreferrer">Elian Voigt on Amazon</a></p>
           {publishedWorks.map((w) => (
             <article key={w.id} className="border-t border-border/30 pt-4 space-y-2">
               <h3 className="font-serif text-xl"><Link className="underline underline-offset-4" to={`/catalogue/${w.id}`}>{w.title}</Link></h3>
