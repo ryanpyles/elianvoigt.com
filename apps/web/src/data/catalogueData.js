@@ -100,6 +100,13 @@ export const upcomingWorks = [
     genre: "Linguistic Horror / Experimental Literary",
     description: "A linguist immerses in a new language every month for a year, refusing to code-switch, logging each lost word as a wound. By the fourth month, he can no longer say which of him is the writer and which is the page.",
     status: "Forthcoming"
+  },
+  {
+    num: "·",
+    title: "Guestbook of the North Wind",
+    genre: "Icelandic Literary Gothic",
+    description: "A gothic reckoning structured as a ledger of grief, set in the Brynjavík of Declensions of Dark Water.",
+    status: "Forthcoming"
   }
 ];
 

@@ -513,6 +513,7 @@ export default function TermsOfUnbeingPage() {
           <ul>
             <li><Link to="/books/liminal-18-17">Liminal 18:17</Link></li>
             <li>Babel Threshold: Palimpsest of Tongues</li>
+            <li>Guestbook of the North Wind</li>
           </ul>
         </div>
       </Section>
