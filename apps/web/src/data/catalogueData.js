@@ -92,13 +92,20 @@ export const upcomingWorks = [
     href: "/books/liminal-18-17",
     genre: "Literary Fiction",
     description: "At 18:17, three heartbeats sync on one axis and one stops. A novel about consent after the fact.",
-    status: "Forthcoming"
+    status: "Forthcoming · Advance reader copies"
   },
   {
     num: "·",
     title: "Babel Threshold: Palimpsest of Tongues",
     genre: "Linguistic Horror / Experimental Literary",
     description: "A linguist immerses in a new language every month for a year, refusing to code-switch, logging each lost word as a wound. By the fourth month, he can no longer say which of him is the writer and which is the page.",
+    status: "Forthcoming"
+  },
+  {
+    num: "·",
+    title: "Guestbook of the North Wind",
+    genre: "Icelandic Literary Gothic",
+    description: "A gothic reckoning structured as a ledger of grief, set in the Brynjavík of Declensions of Dark Water.",
     status: "Forthcoming"
   }
 ];

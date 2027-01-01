@@ -500,7 +500,7 @@ export default function TermsOfUnbeingPage() {
         <p>
           Elian Voigt writes unsettling fiction about systems, memory, and the places we are told we cannot leave.
           His work explores the quiet violence of bureaucracy, the instability of identity, and the cost of
-          belonging. He lives in Chicago. Terms of Unbeing is his seventh novel.
+          belonging. He lives in Chicago.
         </p>
         <div className="tou-alsoby">
           <p className="tou-eyebrow tou-brass">Also by Elian Voigt</p>
@@ -513,6 +513,7 @@ export default function TermsOfUnbeingPage() {
           <ul>
             <li><Link to="/books/liminal-18-17">Liminal 18:17</Link></li>
             <li>Babel Threshold: Palimpsest of Tongues</li>
+            <li>Guestbook of the North Wind</li>
           </ul>
         </div>
       </Section>

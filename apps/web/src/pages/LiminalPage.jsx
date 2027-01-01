@@ -163,7 +163,11 @@ export default function LiminalPage() {
               <p>{b.contentNotes}</p>
             </details>
 
+            <p className="lm-label" style={{ textAlign: 'center', marginTop: '3rem' }}>Advance reader copies available</p>
             <div className="lm-cta">
+              <a href="mailto:author@elianvoigt.com?subject=Advance%20copy%20request%3A%20Liminal%2018%3A17" className="ev-buy">
+                Request an advance copy
+              </a>
               {b.buyUrl && (
                 <a href={b.buyUrl} target="_blank" rel="noopener noreferrer" className="ev-buy">
                   {b.availability === 'PreOrder' ? 'Preorder' : 'Buy'}

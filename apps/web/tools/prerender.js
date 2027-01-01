@@ -93,6 +93,6 @@ write(liminal.path, {
   title: `${liminal.title} — Elian Voigt`,
   description: liminal.opening,
   image: absolute(liminal.cover),
-  body: `<h1>${esc(liminal.title)}</h1>${p(liminal.opening)}${liminal.description.map(p).join('')}`,
+  body: `<h1>${esc(liminal.title)}</h1>${p('Advance reader copies available.')}${p(liminal.opening)}${liminal.description.map(p).join('')}`,
 });
 console.log('prerender: done');
