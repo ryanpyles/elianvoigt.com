@@ -30,6 +30,7 @@ export default function PressPage() {
         <section className="space-y-4">
           <h2 className="font-serif text-2xl">Review copies and interviews</h2>
           <p>Write with your outlet, deadline and the title you want.</p>
+          <p>Advance reader copies of <Link className="underline underline-offset-4" to="/books/liminal-18-17">Liminal 18:17</Link> are available.</p>
           <p className="flex flex-wrap gap-6">
             <a className="underline underline-offset-4" href={mail('Review copy request — Elian Voigt')}>Request a review copy</a>
             <a className="underline underline-offset-4" href={mail('Press / interview request — Elian Voigt')}>Request an interview</a>

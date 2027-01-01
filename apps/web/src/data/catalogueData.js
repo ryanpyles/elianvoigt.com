@@ -92,7 +92,7 @@ export const upcomingWorks = [
     href: "/books/liminal-18-17",
     genre: "Literary Fiction",
     description: "At 18:17, three heartbeats sync on one axis and one stops. A novel about consent after the fact.",
-    status: "Forthcoming"
+    status: "Forthcoming · Advance reader copies"
   },
   {
     num: "·",
