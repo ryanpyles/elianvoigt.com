@@ -178,7 +178,7 @@ hr{border:0;border-top:1px solid var(--rule);margin:48px 0}
 .sxb.v.c{font-family:"Siratu Cursive Column"}
 .sxb.h{direction:rtl;unicode-bidi:bidi-override;font-family:"Siratu Formal";text-align:right;font-size:30px;line-height:1.6}
 .sxb.h.c{font-family:"Siratu Cursive"}
-.sxb .x{color:var(--muted);opacity:.55}
+.sxb .x{color:color-mix(in srgb,var(--muted) 55%,transparent)}
 .sxb.v span{margin-block-end:.1em}
 .wrow{display:grid;grid-template-columns:76px minmax(0,1fr);gap:4px 20px;align-items:start;padding:14px 0;border-bottom:1px solid var(--rule);scroll-margin-top:190px}
 .wrow .sxb{font-size:28px;justify-self:center}
